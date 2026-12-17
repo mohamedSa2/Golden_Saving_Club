@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "964979115433",
+    "project_id": "finalcirclepay",
+    "storage_bucket": "finalcirclepay.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:964979115433:android:c4033c20b23c507ab970b8",
+        "android_client_info": {
+          "package_name": "com.example.golden_saving_club"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "964979115433-0hkq0ckvt9rokuh7n15iajkj4977fsrv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.golden_saving_club",
+            "certificate_hash": "e9af35e79240b694728016e7773062ef0a66736b"
+          }
+        },
+        {
+          "client_id": "964979115433-rt3k142noioogbirpqabpbg6o75kh1q3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUY_U2OUVJfqvqaF7KzBN1IHp93yc9Nzs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "964979115433-rt3k142noioogbirpqabpbg6o75kh1q3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
