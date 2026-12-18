@@ -48,7 +48,6 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       final userCred = await _firebaseService.signInWithGoogle();
       if (userCred == null) {
-        // المستخدم أغلق نافذة اختيار الحساب
         if (mounted) setState(() => _isLoading = false);
         return;
       }
@@ -101,7 +100,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // الشعار
                     Container(
                       padding: const EdgeInsets.all(18),
                       decoration: BoxDecoration(
@@ -131,7 +129,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 32),
 
-                    // كارت الإدخال
                     Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
@@ -211,7 +208,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 12),
 
-                          // فاصل "أو"
                           const Row(
                             children: [
                               Expanded(child: Divider(color: Colors.white24)),
@@ -227,7 +223,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 16),
 
-                          // زر تسجيل الدخول بحساب Google
                           SizedBox(
                             width: double.infinity,
                             child: OutlinedButton.icon(

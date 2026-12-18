@@ -10,10 +10,8 @@ class CircleProvider extends ChangeNotifier {
   CircleModel? activeCircle;
   bool isLoading = false;
 
-  // نسخة احتياطية للمدفوعات عشان زر "تراجع عن إنهاء الدفعة"
   Map<String, bool> _paymentsBackup = {};
 
-  /// تحميل جمعيات المستخدم الحالي فقط من Firebase Firestore
   Future<void> loadUserCircles() async {
     isLoading = true;
     notifyListeners();
@@ -28,7 +26,6 @@ class CircleProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// مسح البيانات من الذاكرة عند تسجيل الخروج
   void clearData() {
     circles = [];
     activeCircle = null;
@@ -36,7 +33,6 @@ class CircleProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// إنشاء جمعية جديدة وحفظها مباشرة في Firebase
   Future<void> createCircle(CircleModel circle) async {
     await _firebase.saveCircle(circle);
     circles.add(circle);
@@ -44,7 +40,6 @@ class CircleProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// الانضمام لجمعية بكودها من Firebase
   Future<bool> joinCircleByCode(String code) async {
     final cleanCode = code.trim().toUpperCase();
     try {
@@ -62,13 +57,11 @@ class CircleProvider extends ChangeNotifier {
     return false;
   }
 
-  /// اختيار جمعية لفتح تفاصيلها
   void selectCircle(CircleModel circle) {
     activeCircle = circle;
     notifyListeners();
   }
 
-  /// تعليم/إلغاء دفع ليوم معين لعضو
   Future<void> togglePayment(int memberIndex, DateTime date) async {
     if (activeCircle == null) return;
     final key = CircleCalculator.paymentKey(memberIndex, date);
@@ -82,14 +75,12 @@ class CircleProvider extends ChangeNotifier {
     await _saveActiveCircle();
   }
 
-  /// إضافة عضو جديد للجمعية الحالية
   Future<void> addMember(String name) async {
     if (activeCircle == null || name.trim().isEmpty) return;
     activeCircle!.members.add(MemberModel(name: name.trim()));
     await _saveActiveCircle();
   }
 
-  /// إنهاء الدورة الحالية والانتقال للعضو اللي بعده (مع حفظ Backup)
   Future<void> endCurrentCycle() async {
     if (activeCircle == null || activeCircle!.members.isEmpty) return;
     _paymentsBackup = Map<String, bool>.from(activeCircle!.payments);
@@ -99,7 +90,6 @@ class CircleProvider extends ChangeNotifier {
     await _saveActiveCircle();
   }
 
-  /// تراجع عن إنهاء الدفعة واسترجاع المدفوعات السابقة
   Future<void> undoEndCycle() async {
     if (activeCircle == null || activeCircle!.members.isEmpty) return;
     activeCircle!.currentIndex =
@@ -111,14 +101,12 @@ class CircleProvider extends ChangeNotifier {
     await _saveActiveCircle();
   }
 
-  /// إزاحة تواريخ الدورة بالأيام (موجب للتأخير أو سالب للتقديم)
   Future<void> shiftCycleDates(int days) async {
     if (activeCircle == null) return;
     activeCircle!.dateShift = days;
     await _saveActiveCircle();
   }
 
-  /// حفظ التعديلات مباشرة على Firebase
   Future<void> _saveActiveCircle() async {
     if (activeCircle == null) return;
     final idx = circles.indexWhere((c) => c.id == activeCircle!.id);
@@ -130,7 +118,6 @@ class CircleProvider extends ChangeNotifier {
     await _firebase.saveCircle(activeCircle!);
   }
 
-  /// حذف جمعية من Firebase ومن القائمة
   Future<void> deleteCircle(String circleId) async {
     circles.removeWhere((c) => c.id == circleId);
     if (activeCircle?.id == circleId) {

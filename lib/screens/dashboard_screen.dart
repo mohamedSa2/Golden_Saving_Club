@@ -22,7 +22,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     super.initState();
-    // تحميل جمعيات المستخدم الحالي فقط من Firebase Firestore
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final circleProvider =
       Provider.of<CircleProvider>(context, listen: false);
@@ -201,7 +200,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // كارت الملخص العلوي
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
@@ -243,7 +241,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                   const SizedBox(height: 16),
 
-                  // أزرار التحكم الرئيسية
                   Row(
                     children: [
                       Expanded(
@@ -293,7 +290,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                   const SizedBox(height: 12),
 
-                  // قائمة الجمعيات
                   Expanded(
                     child: provider.isLoading
                         ? const Center(

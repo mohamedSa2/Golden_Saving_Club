@@ -2,16 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  // نفس ألوان مشروعك القديم بالظبط
-  static const Color primaryDark = Color(0xFF002B5B); // --bg1
-  static const Color primaryLight = Color(0xFF0066CC); // --bg2
-  static const Color gold = Color(0xFFFFD86B); // --gold
-  static const Color accent = Color(0xFF9FE0FF); // --accent
-  static const Color cardBg = Color(0x14FFFFFF); // خلفية الكروت الشفافة
+  static const Color primaryDark = Color(0xFF002B5B);
+  static const Color primaryLight = Color(0xFF0066CC);
+  static const Color gold = Color(0xFFFFD86B);
+  static const Color accent = Color(0xFF9FE0FF);
+  static const Color cardBg = Color(0x14FFFFFF);
 
-  // ألوان حالات الأعضاء
-  static const Color paidGreen = Color(0xFF28A745); // قبض
-  static const Color unpaidRed = Color(0xFFDC3545); // لسه ما قبضش
+  static const Color paidGreen = Color(0xFF28A745);
+  static const Color unpaidRed = Color(0xFFDC3545);
 
   static ThemeData get darkTheme {
     return ThemeData(

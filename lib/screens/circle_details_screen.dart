@@ -52,7 +52,6 @@ class CircleDetailsScreen extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              // كارت معلومات الدورة الحالية
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -105,7 +104,6 @@ class CircleDetailsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 18),
 
-              // شريط كروت حالة الأعضاء الملونة
               SizedBox(
                 height: 75,
                 child: ListView.builder(
@@ -120,7 +118,6 @@ class CircleDetailsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 18),
 
-              // أزرار إنهاء الدورة والتراجع
               Row(
                 children: [
                   Expanded(
@@ -153,7 +150,6 @@ class CircleDetailsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 10),
 
-              // قائمة الأعضاء مع أيام الدفع
               ...List.generate(circle.members.length, (mIdx) {
                 final member = circle.members[mIdx];
                 int paidCount = 0;

@@ -1,6 +1,6 @@
 class MemberModel {
   String name;
-  String? uid; // لو العضو مسجل بحساب حقيقي
+  String? uid;
 
   MemberModel({required this.name, this.uid});
 
@@ -20,17 +20,17 @@ class MemberModel {
 }
 
 class CircleModel {
-  String id; // كود الجمعية (Document ID في Firestore)
+  String id;
   String name;
-  String type; // Daily, Weekly, Monthly
-  double amount; // قيمة القسط
-  int interval; // كل كام يوم/أسبوع/شهر
+  String type;
+  double amount;
+  int interval;
   DateTime startDate;
-  String adminId; // ID الشخص اللي عمل الجمعية
+  String adminId;
   List<MemberModel> members;
-  Map<String, bool> payments; // مفتاح الدفع: "memberIndex|YYYY-MM-DD"
-  int currentIndex; // رقم العضو اللي عليه الدور يقبض
-  int dateShift; // إزاحة الأيام لو حصل تأجيل
+  Map<String, bool> payments;
+  int currentIndex;
+  int dateShift;
 
   CircleModel({
     required this.id,
@@ -46,7 +46,6 @@ class CircleModel {
     this.dateShift = 0,
   });
 
-  // تحويل البيانات لرفعها على Firebase
   Map<String, dynamic> toMap() {
     return {
       'name': name,
@@ -62,7 +61,6 @@ class CircleModel {
     };
   }
 
-  // قراءة البيانات اللي جاية من Firebase
   factory CircleModel.fromMap(String id, Map<String, dynamic> map) {
     return CircleModel(
       id: id,

@@ -8,10 +8,6 @@ class FirebaseService {
   FirebaseFirestore get _db => FirebaseFirestore.instance;
   final GoogleSignIn _googleSignIn = GoogleSignIn();
 
-  // ==========================================
-  // 1. دوال تسجيل الدخول وإنشاء الحساب (Auth)
-  // ==========================================
-
   User? get currentUser => _auth.currentUser;
 
   Future<UserCredential> signIn(String email, String password) async {
@@ -29,15 +25,12 @@ class FirebaseService {
   }
 
   Future<UserCredential?> signInWithGoogle() async {
-    // 1. فتح نافذة اختيار حساب جوجل
     final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
-    if (googleUser == null) return null; // المستخدم ألغى العملية
+    if (googleUser == null) return null;
 
-    // 2. جلب بيانات التوثيق من جوجل
     final GoogleSignInAuthentication googleAuth =
     await googleUser.authentication;
 
-    // 3. ربط الحساب بـ Firebase Auth
     final credential = GoogleAuthProvider.credential(
       accessToken: googleAuth.accessToken,
       idToken: googleAuth.idToken,
@@ -51,13 +44,8 @@ class FirebaseService {
     await _auth.signOut();
   }
 
-  // ==========================================
-  // 2. دوال الجمعيات (Cloud Firestore)
-  // ==========================================
-
   Future<void> saveCircle(CircleModel circle) async {
     final data = circle.toMap();
-    // ربط الجمعية بحساب المستخدم الحالي لو مسجل دخول
     final uid = currentUser?.uid;
     if (uid != null) {
       data['ownerId'] = uid;
@@ -69,7 +57,6 @@ class FirebaseService {
         .set(data, SetOptions(merge: true));
   }
 
-  /// جلب جمعيات المستخدم الحالي فقط
   Future<List<CircleModel>> getUserCircles() async {
     final uid = currentUser?.uid;
     if (uid == null) return [];
