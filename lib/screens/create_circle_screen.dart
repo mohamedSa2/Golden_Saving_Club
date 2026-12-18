@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import '../core/app_theme.dart';
 import '../models/circle_model.dart';
@@ -82,7 +82,7 @@ class _CreateCircleScreenState extends State<CreateCircleScreen> {
       payments: {},
     );
 
-    final provider = Provider.of<CircleProvider>(context, listen: false);
+    final provider = Get.find<CircleProvider>();
     await provider.createCircle(circle);
 
     if (!mounted) return;
